@@ -23,5 +23,4 @@
 > [커머스솔루션 마켓 요금제 가이드](https://github.com/commerce-api-naver/commerce-solutions/wiki/%5B%EA%B0%80%EC%9D%B4%EB%93%9C%5D-%EC%BB%A4%EB%A8%B8%EC%8A%A4%EC%86%94%EB%A3%A8%EC%85%98-%EB%A7%88%EC%BC%93-%EC%9A%94%EA%B8%88%EC%A0%9C-%EA%B0%80%EC%9D%B4%EB%93%9C)
 
 ### 리소스
-> [판매자 커머스ID 인증 샘플](https://github.com/commerce-api-naver/commerce-solutions/wiki/%5B%EB%A6%AC%EC%86%8C%EC%8A%A4%5D-%ED%8C%90%EB%A7%A4%EC%9E%90-%EC%BB%A4%EB%A8%B8%EC%8A%A4ID-%EC%9D%B8%EC%A6%9D-%EC%83%98%ED%94%8C)<br/>
 > [로고 그래픽 가이드라인](https://github.com/commerce-api-naver/commerce-solutions/wiki/%5B%EB%A6%AC%EC%86%8C%EC%8A%A4%5D-%EB%A1%9C%EA%B3%A0-%EA%B7%B8%EB%9E%98%ED%94%BD-%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8)
