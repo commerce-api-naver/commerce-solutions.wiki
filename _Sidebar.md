@@ -16,11 +16,12 @@
 > [이벤트훅: 구성요소](https://github.com/commerce-api-naver/commerce-solutions/wiki/%5B%EA%B0%80%EC%9D%B4%EB%93%9C%5D-%EC%BB%A4%EB%A8%B8%EC%8A%A4%EC%86%94%EB%A3%A8%EC%85%98%EC%97%90%EC%84%9C-%EB%B0%9C%EC%86%A1%EB%90%98%EB%8A%94-%EC%9D%B4%EB%B2%A4%ED%8A%B8%ED%9B%85-%ED%98%B8%EC%B6%9C-%EA%B7%9C%EA%B2%A9)<br/>
 > [이벤트훅: 이벤트 유형](https://github.com/commerce-api-naver/commerce-solutions/wiki/%5B%EA%B0%80%EC%9D%B4%EB%93%9C%5D-%EC%BB%A4%EB%A8%B8%EC%8A%A4%EC%86%94%EB%A3%A8%EC%85%98%EC%97%90%EC%84%9C-%EB%B0%9C%EC%86%A1%EB%90%98%EB%8A%94-%EC%9D%B4%EB%B2%A4%ED%8A%B8%ED%9B%85-%ED%98%B8%EC%B6%9C-%EA%B7%9C%EA%B2%A9#%EC%86%94%EB%A3%A8%EC%85%98-%EC%9C%A0%ED%98%95%EB%B3%84-%EC%88%98%EC%8B%A0-%EA%B0%80%EB%8A%A5%ED%95%9C-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%ED%9B%85)
 
-### 오픈 가이드
+### 운영 가이드
 > [연동 자체 점검 리스트](https://github.com/commerce-api-naver/commerce-solutions/wiki/%5B%EA%B0%80%EC%9D%B4%EB%93%9C%5D-%EC%BB%A4%EB%A8%B8%EC%8A%A4ID-%EC%9D%B8%EC%A6%9D-%EC%97%B0%EB%8F%99-%EC%9E%90%EC%B2%B4-%EC%A0%90%EA%B2%80-%EB%A6%AC%EC%8A%A4%ED%8A%B8)<br/>
 > [주의사항 및 참고사항](https://github.com/commerce-api-naver/commerce-solutions/wiki/%5B%EA%B0%80%EC%9D%B4%EB%93%9C%5D-%EA%B8%B0%ED%83%80-%EC%97%B0%EB%8F%99-%EC%8B%9C-%EC%A3%BC%EC%9D%98%EC%82%AC%ED%95%AD-%EB%B0%8F-%EC%B0%B8%EA%B3%A0%EC%82%AC%ED%95%AD)<br/>
 > [커머스솔루션 마켓 콘텐츠 가이드](https://github.com/commerce-api-naver/commerce-solutions/wiki/%5B%EA%B0%80%EC%9D%B4%EB%93%9C%5D-%EC%BB%A4%EB%A8%B8%EC%8A%A4%EC%86%94%EB%A3%A8%EC%85%98-%EB%A7%88%EC%BC%93-%EC%BD%98%ED%85%90%EC%B8%A0-%EA%B0%80%EC%9D%B4%EB%93%9C)<br/>
-> [커머스솔루션 마켓 요금제 가이드](https://github.com/commerce-api-naver/commerce-solutions/wiki/%5B%EA%B0%80%EC%9D%B4%EB%93%9C%5D-%EC%BB%A4%EB%A8%B8%EC%8A%A4%EC%86%94%EB%A3%A8%EC%85%98-%EB%A7%88%EC%BC%93-%EC%9A%94%EA%B8%88%EC%A0%9C-%EA%B0%80%EC%9D%B4%EB%93%9C)
+> [커머스솔루션 마켓 요금제 가이드](https://github.com/commerce-api-naver/commerce-solutions/wiki/%5B%EA%B0%80%EC%9D%B4%EB%93%9C%5D-%EC%BB%A4%EB%A8%B8%EC%8A%A4%EC%86%94%EB%A3%A8%EC%85%98-%EB%A7%88%EC%BC%93-%EC%9A%94%EA%B8%88%EC%A0%9C-%EA%B0%80%EC%9D%B4%EB%93%9C)<br/>
+> [솔루션 회차 및 결제 구조](https://github.com/commerce-api-naver/commerce-solutions/wiki/%5B%EA%B0%80%EC%9D%B4%EB%93%9C%5D-%EC%86%94%EB%A3%A8%EC%85%98-%ED%9A%8C%EC%B0%A8-%EB%B0%8F-%EA%B2%B0%EC%A0%9C-%EA%B5%AC%EC%A1%B0)
 
 ### 리소스
 > [판매자 커머스ID 인증 샘플](https://github.com/commerce-api-naver/commerce-solutions/wiki/%5B%EB%A6%AC%EC%86%8C%EC%8A%A4%5D-%ED%8C%90%EB%A7%A4%EC%9E%90-%EC%BB%A4%EB%A8%B8%EC%8A%A4ID-%EC%9D%B8%EC%A6%9D-%EC%83%98%ED%94%8C)<br/>
