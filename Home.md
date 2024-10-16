@@ -1,12 +1,10 @@
-# 네이버 커머스API
+# 문서 게시 공간 변경
+2024년 10월 16일서부터 이 문서의 내용은 [커머스API센터](https://apicenter.commerce.naver.com)에서 제공합니다.
 
-네이버 커머스API는 커머스솔루션마켓 개발사를 위한 다양한 API를 제공합니다.<br>
-Wiki 문서에는 커머스솔루션 연동 및 커머스API 이용과 관련한 배경 이해를 돕는 다양한 내용을 게시합니다.<br>
-API 기술문서는 [커머스API 문서](https://apicenter.commerce.naver.com/ko/basic/commerce-api) 내용을 확인해주시기 바랍니다.
-
-문서 내용은 수시로 개정됩니다. 항상 문서의 최신 버전을 확인해주시기 바랍니다.<br>
-문서 최하단 '마지막 변경일'을 참고하시어 문서의 최신 여부 확인이 가능합니다.
+최신의 문서 내용을 아래에서 확인하세요.<br>
+https://apicenter.commerce.naver.com/ko/basic/solution-doc
 
 ---
 
-_(마지막 변경일: 2024년 7월 1일)_
+이 Wiki 문서는 더 이상 갱신되지 않습니다.<br>
+URL, 하이퍼링크 등으로 이 Wiki 문서를 참조한다면 내용 수정을 권장합니다.
