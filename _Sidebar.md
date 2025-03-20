@@ -5,4 +5,5 @@
 ### [개발 가이드↗](https://apicenter.commerce.naver.com/ko/basic/solution-doc)
 
 ### 리소스
-> [판매자 커머스ID 인증 샘플](https://github.com/commerce-api-naver/commerce-solutions/wiki/%5B%EB%A6%AC%EC%86%8C%EC%8A%A4%5D-%ED%8C%90%EB%A7%A4%EC%9E%90-%EC%BB%A4%EB%A8%B8%EC%8A%A4ID-%EC%9D%B8%EC%A6%9D-%EC%83%98%ED%94%8C)
+> [판매자 커머스ID 인증 샘플](https://github.com/commerce-api-naver/commerce-solutions/wiki/%5B%EB%A6%AC%EC%86%8C%EC%8A%A4%5D-%ED%8C%90%EB%A7%A4%EC%9E%90-%EC%BB%A4%EB%A8%B8%EC%8A%A4ID-%EC%9D%B8%EC%A6%9D-%EC%83%98%ED%94%8C)<br>
+> [커머스API 그룹상품 연동 가이드](https://github.com/commerce-api-naver/commerce-solutions/wiki/커머스API-그룹상품-연동-가이드)
