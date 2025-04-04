@@ -1,6 +1,6 @@
 ### [처음으로](https://github.com/commerce-api-naver/commerce-solutions/wiki)
 
-### [API문서↗](https://apicenter.commerce.naver.com/ko/basic/commerce-api)
+### [API문서↗](https://apicenter.commerce.naver.com/docs)
 
 ### [개발 가이드↗](https://apicenter.commerce.naver.com/ko/basic/solution-doc)
 
