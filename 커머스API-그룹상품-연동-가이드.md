@@ -10,7 +10,7 @@
 >     </tr>
 >     <tr>
 >         <th>고급 기능 사용</th>
->         <td><a href="#원상품별-상품-정보-관리">원상품별 상품 정보 관리</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#카탈로그-연결">카탈로그 연결</a></td>
+>         <td><a href="#원상품별-상품-정보-관리">원상품별 상품 정보 관리</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#모델명-등록">모델명 등록</a></td>
 >     </tr>
 >     <tr>
 >         <th>그룹상품 관리</th>
@@ -174,7 +174,7 @@
 ### 관리하기 쉽습니다.
 다량의 판매옵션별 판매가, 할인 정책, 상품 재고 수량은 '[상품] 멀티 상품 변경' API로 편리하게 관리할 수 있습니다.<br>
 또는 권장하는 전용 API를 이용하여 그룹상품의 모든 기능을 관리하실 수도 있습니다.
-- 권장하는 전용 API: [상품] 그룹상품 수정 (`PUT /v2/standard-group-products/{groupProductNo}`)
+- 권장하는 전용 API: [상품] 그룹상품 수정 (`PUT /v2/standard-group-products/:groupProductNo`)
 - 일부 항목 대량 수정 시 편리한 API: [상품] 멀티 상품 변경 (`PATCH /v1/products/origin-products/multi-update`)
 
 ### 검색부터 구매까지 풍부한 사용 경험을 제공합니다.
@@ -310,8 +310,6 @@ API 요청 파라미터: (파라미터) 카테고리 ID
 > #### 한 카테고리에서 다수의 판매옵션 가이드(가이드ID)를 제공할 수도 있습니다.
 > 대상 카테고리에서 2개 이상의 판매옵션 가이드 선택지를 제공한다면 판매 상품에 알맞은 가이드ID 1개를 선택해야 합니다.<br>
 > <kbd><img width="409" alt="스마트스토어센터 사용자 인터페이스 스크린샷; 판매자가 2개의 판매옵션 가이드 중 1개를 선택할 수 있는 드롭다운 형태의 인터페이스를 담은 스크린샷 그림" src="https://github.com/user-attachments/assets/adfce513-9048-4163-b136-b2c0d75a8ab6" /></kbd>
-
-
 
 ### (나) 그룹상품 단위 정보 구성
 ```json
@@ -677,94 +675,31 @@ API 요청 파라미터: (파라미터) 카테고리 ID
 }
 ```
 
-## 카탈로그 연결
-카탈로그에 연결하면 네이버 가격비교를 이용중인 구매자가 판매 상품을 더 쉽게 찾을 수 있습니다.<br>
-그룹상품의 카탈로그 정보는 판매옵션별 '스마트스토어 원상품' 단위에서 설정합니다.<br>
-단, 판매옵션에 따라 `modelOptionYn` 필드 값이 _true_ 인 옵션 단위로 동일 카탈로그를 연결해야 합니다.
+<!-- 2025-09-24 상품플랫폼기획 작성 내용. (이후 수정 시 기획과 논의할 것) -->
+## 모델명 등록
+상품 모델명 등록 시, 네이버의 가격비교 서비스에 노출되어 더 많은 고객에게 상품이 노출될 수 있습니다.<br>
+등록 후에는 네이버가 모델명을 기준으로 카탈로그 연결을 검토합니다.
 
-> [!IMPORTANT]
-> #### 매칭완료된 카탈로그는 수정할 수 없습니다.
-> 카탈로그 연결은 정확한 정보로 신중하게 연결하세요.
-> - [스마트스토어센터 도움말](https://help.sell.smartstore.naver.com/faq/content.help?faqId=14879)
+### 원상품 단위로 모델명 신규 등록
+아래 예시와 같이, 원상품 단위로 모델명 신규 등록이 가능합니다. 
 
-### 판매옵션 내 카탈로그 묶음 확인
-#### 사용 API: [상품] 판매 옵션 정보 조회 (`GET /v2/standard-purchase-option-guides`)
+| [판매옵션] 용량<br>(modelOptionYn: true) |  [판매옵션] 수량<br>(modelOptionYn: false) | 원상품 단위 | 모델명 |
+| --- | --- | --- | --- |
+| 1L | 6개 | 원상품 1 | 모델명 A |
+| 1L | 9개 | 원상품 2 | 모델명 A |
+| 2L | 3개 | 원상품 3 | 모델명 B |
+| 2L | 9개 | 원상품 4 | 모델명 B |
+| 2L | 12개 | 원상품 5 | 모델명 B |
+| 3L | 6개 | 원상품 6 | 모델명 C |
 
-```json
-{
-    "optionGuides": [
-        {
-            "standardPurchaseOptions": [
-                {
-                    "optionId": 51,
-                    "optionName": "용량",
-                    "modelOptionYn": true,
-                },
-                {
-                    "optionId": 71,
-                    "optionName": "수량",
-                    "modelOptionYn": false,
-                }
-            ]
-        }
-    ]
-}
+#### 커머스API 연동
+상품에 적합한 모델명을 원상품 단위로 등록할 수 있습니다.<br>
+카테고리를 기준으로 [카탈로그 조회](https://apicenter.commerce.naver.com/docs/commerce-api/current/get-model-list-product)를 통해, 등록 가능한 모델 정보를 확인할 수 있습니다.
+
+사용 API : [상품] 그룹상품 등록 (POST /v2/standard-group-products) 
+- 대상 필드 : groupProduct.specificProducts.modelInfo
+
 ```
-
-> [!NOTE]
-> #### 모든 옵션명의 `modelOptionYn` 필드 값이 _false_ 일 수 있습니다.
-> 선택한 옵션 가이드(`optionGuides` 필드 배열) 단위 내 `modelOptionYn` 필드 값이 _true_ 인 옵션명이 없다면 해당 그룹상품의 모든 판매옵션별 '스마트스토어 원상품' 단위에서 동일 카탈로그를 연결해야 합니다. (단일 카탈로그)
-
-### 원상품 단위서 카탈로그 연결
-위 예시와 같은 결과라면 판매옵션 조합 중 '용량(`51`)' 항목이 같은 옵션값을 갖는 '스마트스토어 원상품' 단위 끼리 같은 카탈로그에 연결하여야 합니다.
-
-<table>
-    <tr>
-        <th><code>판매옵션</code> 용량<br><sub><i>(modelOptionYn: true)</i></sub></th>
-        <th><code>판매옵션</code> 수량<br><sub><i>(modelOptionYn: false)</i></sub></th>
-        <th>원상품 단위</th>
-        <th>카탈로그</th>
-    </tr>
-    <tr>
-        <td>1L</td>
-        <td>6개</td>
-        <td>원상품1</td>
-        <td rowspan="2">카탈로그A</td>
-    </tr>
-    <tr>
-        <td>1L</td>
-        <td>9개</td>
-        <td>원상품2</td>
-    </tr>
-    <tr>
-        <td>2L</td>
-        <td>3개</td>
-        <td>원상품3</td>
-        <td rowspan="3">카탈로그B</td>
-    </tr>
-    <tr>
-        <td>2L</td>
-        <td>9개</td>
-        <td>원상품4</td>
-    </tr>
-    <tr>
-        <td>2L</td>
-        <td>12개</td>
-        <td>원상품5</td>
-    </tr>
-    <tr>
-        <td>3L</td>
-        <td>6개</td>
-        <td>원상품6</td>
-        <td>카탈로그C</td>
-    </tr>
-</table>
-
-#### 커머스API 연동
-각 '스마트스토어 원상품' 단위의 카탈로그를 알맞은 카탈로그 정보로 연결하면 됩니다.
-- 대상 필드: `groupProduct.specificProducts.modelInfo`
-
-```json
 {
   "groupProduct": {
       "specificProducts": [
@@ -785,19 +720,66 @@ API 요청 파라미터: (파라미터) 카테고리 ID
 }
 ```
 
+### 연결완료 카탈로그 조회
+▪️ 연결완료란? 네이버 내부 검수를 통해, 상품에 적합한 카탈로그가 연결된 상태를 의미합니다.<br>
+     판매자가 스마트스토어센터 또는 커머스API를 통하여 등록한 모델명과 일치하지 않을 수 있으며, 네이버 가격비교 서비스에는 연결완료된 카탈로그 기준으로 상품이 노출됩니다.<br>
+[스마트스토어센터 도움말](https://help.sell.smartstore.naver.com/faq/content.help?faqId=14885)
+
+**카탈로그 연결완료 처리는 채널상품 단위**로 이루어집니다.
+카탈로그에 연결완료된 상품은 모델명 신규 등록 또는 수정이 제한되며, 스마트스토어센터를 통해서만 새로 등록하거나 수정할 수 있습니다.
+
+#### 내 상품이 카탈로그에 연결완료 되었는지 조회하기
+사용 API : [상품] 원상품 조회 (GET /v2/products/origin-products/:originProductNo) / [상품] 채널상품 조회 (GET /v2/products/channel-products/:channelProductNo)
+
+```
+{
+  "detailAttribute": {
+    "naverShoppingSearchInfo": {
+      ...
+      "catalogMatchingYn": true
+    }
+  }
+}
+```
+
+> [!NOTE]
+> - detailAttribute.naverShoppingSearchInfo 객체 내 catalogMatchingYn 값이 true인 경우, 해당 상품은 **카탈로그에 연결완료된 상태입니다.**
+> - 스마트스토어 또는 쇼핑윈도 **두 채널 중 하나라도 카탈로그에 연결완료 된 경우 true로 반환합니다.**
+
+#### 연결완료 카탈로그 상세정보 조회
+사용 API : [상품] 원상품 조회 (GET /v2/products/origin-products/:originProductNo) / [상품] 채널상품 조회 (GET /v2/products/channel-products/:channelProductNo) 
+
+```
+{
+  "detailAttribute": {
+    "naverShoppingSearchInfo": {
+      ...
+      "catalogMatchingYn": true,
+      "matchedCatalogId": 12345678
+    }
+  }
+}
+```
+
+> [!NOTE]
+> - detailAttribute.naverShoppingSearchInfo 객체 내 catalogMatchingYn 값이 true인 경우, 연결완료된 카탈로그 ID가 함께 반환됩니다.
+> - 해당 ID를 기준으로 [카탈로그 단건 조회](https://apicenter.commerce.naver.com/docs/commerce-api/current/get-model-product)에서 상세 정보를 조회할 수 있습니다.
+
+<!-- 여기까지 -->
+
 # 그룹상품 관리
 그룹상품의 관리는 전용 API를 이용하는 것을 가장 권장합니다.
-- **권장하는 전용 API: [상품] 그룹상품 수정 (`PUT /v2/standard-group-products/{groupProductNo}`)**
+- **권장하는 전용 API: [상품] 그룹상품 수정 (`PUT /v2/standard-group-products/:groupProductNo`)**
 - '[상품] 원상품 수정' API 또는 '[상품] 채널 상품 수정' API로도 판매옵션별 일부 항목의 관리는 가능하나 기능에 제한이 있을 수 있습니다.
 
 ## 판매옵션 관리
 ### 추가: '그룹상품 수정' API 활용
 판매옵션의 추가는 대상하는 그룹상품의 `specificProducts` 필드 배열 값을 추가하는 형식으로 가능합니다.
 
-1. '[상품] 그룹상품 조회 (`GET /v2/standard-group-products/{groupProductNo}`)' API를 호출하여 최신의 그룹상품 정보를 조회합니다.
+1. '[상품] 그룹상품 조회 (`GET /v2/standard-group-products/:groupProductNo`)' API를 호출하여 최신의 그룹상품 정보를 조회합니다.
 2. (1번 과정)에서 취득한 대상 그룹상품의 `specificProducts` 필드 배열 값에 배열 인덱스를 추가하여 새로 추가하려는 판매옵션 정보를 구성합니다.
     - 새로 추가하려는 판매옵션 정보는 `originProductNo` 필드 값이 _null_ 이어야 합니다.
-3. (2번 과정)에서 수정한 데이터를 '[상품] 그룹상품 수정 (`PUT /v2/standard-group-products/{groupProductNo}`)' API 호출로 요청한 다음 요청 결과를 확인합니다.
+3. (2번 과정)에서 수정한 데이터를 '[상품] 그룹상품 수정 (`PUT /v2/standard-group-products/:groupProductNo`)' API 호출로 요청한 다음 요청 결과를 확인합니다.
 
 #### 판매옵션 추가 예시
 아래 예시 코드에서 `specificProducts` 필드 배열 값은 아래와 같은 특징을 갖습니다.
@@ -867,7 +849,7 @@ API 요청 파라미터: (파라미터) 카테고리 ID
 ### '멀티 상품 변경' API 활용
 - 사용 API: [상품] 멀티 상품 변경 (`PATCH /v1/products/origin-products/multi-update`)
 
-1. '[상품] 그룹상품 조회 (`GET /v2/standard-group-products/{groupProductNo}`)' API를 호출하여 최신의 그룹상품 정보를 조회합니다.
+1. '[상품] 그룹상품 조회 (`GET /v2/standard-group-products/:groupProductNo`)' API를 호출하여 최신의 그룹상품 정보를 조회합니다.
 2. (1번 과정)에서 취득한 대상 그룹상품의 `specificProducts` 필드 배열 값을 순차적으로 읽어 수정하려는 판매옵션 조합의 '원상품번호'를 확인합니다.
     - 대상 필드: `groupProduct.specificProducts[n].originProductNo`
 3. (2번 과정)에서 취득한 다수의 원상품번호를 대상으로 '멀티 상품 변경' API를 호출하여 여러 정보를 일괄 갱신합니다.
@@ -876,14 +858,14 @@ API 요청 파라미터: (파라미터) 카테고리 ID
 ## [상품] API 그룹에서
 ### 그룹상품의 식별
 #### 그룹상품 조회 API (권장)
-- 그룹상품 조회: `GET /v2/standard-group-products/{groupProductNo}`
+- 그룹상품 조회: `GET /v2/standard-group-products/:groupProductNo`
 
 그룹상품 정보를 확인할 수 있는 가장 정확한 API입니다.<br>
 대상하는 그룹상품의 상세한 정보와 속한 판매옵션을 모두 확인할 수 있습니다.
 
 #### 채널 상품 조회 API 또는 원상품 조회 API
-- 채널 상품 조회: `GET /v2/products/channel-products/{channelProductNo}`
-- 원상품 조회: `GET /v2/products/origin-products/{originProductNo}`
+- 채널 상품 조회: `GET /v2/products/channel-products/:channelProductNo`
+- 원상품 조회: `GET /v2/products/origin-products/:originProductNo`
 
 판매옵션별 '스마트스토어 원상품' 단위의 정보만 알고있다면 이 API를 이용하여 그룹상품번호를 확인할 수 있습니다.<br>
 대상하는 상품이 그룹상품에 속한 경우 응답 값으로 `groupProduct` 필드를 반환합니다.
@@ -933,9 +915,9 @@ API 요청 파라미터: (파라미터) 카테고리 ID
 
 - 사용 API:
     - 그룹상품 등록 (`POST /v2/standard-group-products`)
-    - 그룹상품 수정 (`PUT /v2/standard-group-products/{groupProductNo}`)
-    - 채널 상품 수정 (`PUT /v2/products/channel-products/{channelProductNo}`)
-    - 원상품 수정 (`PUT /v2/products/origin-products/{originProductNo}`)
+    - 그룹상품 수정 (`PUT /v2/standard-group-products/:groupProductNo`)
+    - 채널 상품 수정 (`PUT /v2/products/channel-products/:channelProductNo`)
+    - 원상품 수정 (`PUT /v2/products/origin-products/:originProductNo`)
 - 판매자상품코드 입력:
     - (그룹상품 등록/수정) `groupProduct.specificProducts[n].sellerCodeInfo.sellerManagementCode`
     - (채널 상품/원상품 수정) `originProduct.detailAttribute.sellerCodeInfo.sellerManagementCode`
@@ -992,10 +974,10 @@ API 요청 파라미터: (파라미터) 카테고리 ID
 주문에 대한 채널상품번호(`elements[n].productId`)를 활용하여 그룹상품 및 판매옵션 조합을 식별할 수 있습니다.
 
 # 리소스
-- [API문서](https://apicenter.commerce.naver.com/ko/basic/commerce-api)
+- [커머스API Docs](https://apicenter.commerce.naver.com/docs)
 - [API 기술지원](https://github.com/commerce-api-naver)
-- [커머스API 그룹상품 가이드 (PDF, 6.7MB)](https://github.com/user-attachments/files/19359175/NAVER-Commerce-API-Group-Product.pdf)
+- [커머스API 그룹상품 가이드 (PDF)](https://github.com/user-attachments/files/24203067/API-.-.API-20251023.pdf)
 
 ----
 
-_(마지막 변경일: 2025년 3월 20일)_
+_(마지막 변경일: 2025년 10월 23일)_
