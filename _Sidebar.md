@@ -2,7 +2,7 @@
 
 ### [API문서↗](https://apicenter.commerce.naver.com/docs)
 
-### [개발 가이드↗](https://apicenter.commerce.naver.com/ko/basic/solution-doc)
+### [개발 가이드↗](https://apicenter.commerce.naver.com/docs/solution-doc)
 
 ### 상품
 > [그룹상품 연동 가이드](https://github.com/commerce-api-naver/commerce-solutions/wiki/%EC%BB%A4%EB%A8%B8%EC%8A%A4API-%EA%B7%B8%EB%A3%B9%EC%83%81%ED%92%88-%EC%97%B0%EB%8F%99-%EA%B0%80%EC%9D%B4%EB%93%9C)
